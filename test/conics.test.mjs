@@ -43,6 +43,9 @@ test('the hyperbola: c, the eccentricity, the asymptotes and the latus rectum', 
   close(h.eccentricity, 5 / 3, 1e-12, 'the eccentricity is above one');
   close(h.latusRectum, 2 * 16 / 3, 1e-12, 'the latus rectum');
   assert.equal(h.asymptotes.length, 2);
+  // the directrices and asymptotes are printed as tidy numbers, not 1.7999999999999998
+  assert.deepEqual(h.directrices, ['x = -1.8', 'x = 1.8']);
+  assert.deepEqual(h.asymptotes, ['y = 1.333333 x', 'y = -1.333333 x']);
   close(h.foci[1][0], 5, 1e-12, 'the focus on the positive side');
   const steep = C.hyperbola(1, 1);
   close(steep.eccentricity, Math.SQRT2, 1e-12, 'the rectangular hyperbola');

@@ -8,6 +8,10 @@
     if (!isFinite(n)) throw new Error(name + ' لازم يكون رقم');
     return n;
   }
+  // a number written into a formula string without the floating point noise of 1.7999999999999998
+  function fmt(x) {
+    return String(Number(Number(x).toFixed(6)));
+  }
   function positive(v, name) {
     var n = num(v, name);
     if (n <= 0) throw new Error(name + ' لازم يكون أكبر من صفر');
@@ -23,7 +27,7 @@
       a: k,
       vertex: [0, 0],
       focus: [k, 0],
-      directrix: 'x = ' + (-k),
+      directrix: 'x = ' + fmt(-k),
       latusRectum: 4 * k,
       axis: 'محور السينات',
       eccentricity: 1
@@ -39,7 +43,7 @@
       a: k,
       vertex: [0, 0],
       focus: [0, k],
-      directrix: 'y = ' + (-k),
+      directrix: 'y = ' + fmt(-k),
       latusRectum: 4 * k,
       axis: 'محور الصادات',
       eccentricity: 1
@@ -61,7 +65,7 @@
       c: c,
       eccentricity: e,
       foci: [[-c, 0], [c, 0]],
-      directrices: ['x = ' + (-A / e), 'x = ' + (A / e)],
+      directrices: ['x = ' + fmt(-A / e), 'x = ' + fmt(A / e)],
       latusRectum: 2 * B * B / A,
       majorAxis: 2 * A,
       minorAxis: 2 * B
@@ -82,8 +86,8 @@
       c: c,
       eccentricity: e,
       foci: [[-c, 0], [c, 0]],
-      directrices: ['x = ' + (-A / e), 'x = ' + (A / e)],
-      asymptotes: ['y = ' + (B / A) + ' x', 'y = ' + (-B / A) + ' x'],
+      directrices: ['x = ' + fmt(-A / e), 'x = ' + fmt(A / e)],
+      asymptotes: ['y = ' + fmt(B / A) + ' x', 'y = ' + fmt(-B / A) + ' x'],
       latusRectum: 2 * B * B / A
     };
   }
