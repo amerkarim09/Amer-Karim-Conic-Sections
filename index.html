@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amer Karim — القطوع المخروطية</title>
+<style>
+  :root{--bg:#0f1720;--card:#16222e;--line:#27394a;--ink:#e8eef4;--dim:#9db0c2;--ok:#3ddc97;--bad:#ff6b6b;--accent:#4aa8ff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,sans-serif;line-height:1.7;padding:20px 14px 60px}
+  header{max-width:900px;margin:0 auto 22px}
+  h1{font-size:1.5rem;margin:0 0 6px}
+  .sub{color:var(--dim);font-size:.95rem;margin:0}
+  main{max-width:900px;margin:0 auto;display:grid;gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card h2{font-size:1.1rem;margin:0 0 4px}
+  .hint{color:var(--dim);font-size:.88rem;margin:0 0 14px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:640px){.row{grid-template-columns:1fr}}
+  label{display:block;font-size:.9rem;color:var(--dim);margin-bottom:5px}
+  input,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0c141c;color:var(--ink);font-size:1rem;font-family:inherit}
+  input.ltr{direction:ltr;text-align:left;font-family:"Consolas","Courier New",monospace}
+  button{margin-top:14px;padding:10px 22px;border:0;border-radius:10px;background:var(--accent);color:#04121f;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit}
+  .out{margin-top:14px;font-size:.98rem}
+  .out table{width:100%;border-collapse:collapse}
+  .out td{padding:7px 4px;border-top:1px solid var(--line);vertical-align:top}
+  .out td:first-child{color:var(--dim);width:52%}
+  .verdict{font-weight:700;padding:10px 14px;border-radius:10px;display:block;margin-bottom:10px}
+  .verdict.ok{background:rgba(61,220,151,.12);color:var(--ok);border:1px solid rgba(61,220,151,.35)}
+  .err{color:var(--bad)}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Consolas","Courier New",monospace}
+  code{background:#0c141c;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-family:"Consolas","Courier New",monospace;font-size:.9em;direction:ltr;unicode-bidi:isolate;display:inline-block}
+  footer{max-width:900px;margin:26px auto 0;color:var(--dim);font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>القطوع المخروطية</h1>
+  <p class="sub">القطع المكافئ والقطع الناقص والقطع الزائد في وضعها القياسي: البؤرة والدليل والاختراق المركزي والاختلاف المركزي والمحاور، وأي قطع توصفه معادلة من معامليها. كل رقم على الصفحة يخرج من <code>lib.js</code>، وهو نفس الملف الذي يشغّل الاختبارات.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>١) القطع المكافئ</h2>
+    <p class="hint">للمعادلة <code>y^2 = 4 a x</code> أو <code>x^2 = 4 a y</code>. مثال: <code>a = 2</code>.</p>
+    <div class="row">
+      <div><label for="pa">المعامل a</label><input id="pa" class="ltr" value="2" autocomplete="off"></div>
+      <div><label for="paxis">اتجاه الفتحة</label>
+        <select id="paxis">
+          <option value="x">y^2 = 4 a x (أفقي)</option>
+          <option value="y">x^2 = 4 a y (رأسي)</option>
+        </select>
+      </div>
+    </div>
+    <button id="btnParabola" type="button">احسب</button>
+    <div class="out" id="paraout"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢) القطع الناقص</h2>
+    <p class="hint"><code>x^2 / a^2 + y^2 / b^2 = 1</code> مع <code>a &gt; b</code>. مثال: <code>a = 5</code> و<code>b = 3</code>.</p>
+    <div class="row">
+      <div><label for="ea">نصف المحور الأكبر a</label><input id="ea" class="ltr" value="5" autocomplete="off"></div>
+      <div><label for="eb">نصف المحور الأصغر b</label><input id="eb" class="ltr" value="3" autocomplete="off"></div>
+    </div>
+    <button id="btnEllipse" type="button">احسب</button>
+    <div class="out" id="ellout"></div>
+  </section>
+
+  <section class="card">
+    <h2>٣) القطع الزائد</h2>
+    <p class="hint"><code>x^2 / a^2 - y^2 / b^2 = 1</code>. مثال: <code>a = 3</code> و<code>b = 4</code>.</p>
+    <div class="row">
+      <div><label for="ha">نصف المحور المستعرض a</label><input id="ha" class="ltr" value="3" autocomplete="off"></div>
+      <div><label for="hb">نصف المحور المرافق b</label><input id="hb" class="ltr" value="4" autocomplete="off"></div>
+    </div>
+    <button id="btnHyperbola" type="button">احسب</button>
+    <div class="out" id="hypout"></div>
+  </section>
+
+  <section class="card">
+    <h2>٤) أي قطع هذه المعادلة</h2>
+    <p class="hint">من معاملي الحدين التربيعيين في <code>A x^2 + C y^2 + ... = 0</code>. مثال: <code>A = 4</code> و<code>C = -9</code>.</p>
+    <div class="row">
+      <div><label for="ka">معامل x^2</label><input id="ka" class="ltr" value="4" autocomplete="off"></div>
+      <div><label for="kc">معامل y^2</label><input id="kc" class="ltr" value="-9" autocomplete="off"></div>
+    </div>
+    <button id="btnIdentify" type="button">حدد النوع</button>
+    <div class="out" id="idout"></div>
+  </section>
+</main>
+<footer>Amer Karim — أداة القطوع المخروطية للثانوية العامة. الاختلاف المركزي للقطع المكافئ واحد، وللدائرة صفر.</footer>
+<script src="lib.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.Conics;
+
+  function ltr(t) { return '<span class="ltr">' + t + '</span>'; }
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function row(label, value) { return '<tr><td>' + label + '</td><td>' + value + '</td></tr>'; }
+  function fail(id, e) { document.getElementById(id).innerHTML = '<span class="err">' + esc(e.message || e) + '</span>'; }
+  function val(id) { return document.getElementById(id).value; }
+  function f(x, d) { return Number(x).toFixed(d === undefined ? 4 : d); }
+  function pt(p) { return ltr('(' + f(p[0], 4) + ', ' + f(p[1], 4) + ')'); }
+
+  function runParabola() {
+    try {
+      var vertical = val('paxis') === 'y';
+      var r = vertical ? C.parabolaVertical(val('pa')) : C.parabola(val('pa'));
+      document.getElementById('paraout').innerHTML = '<table>' +
+        row('المعادلة', ltr(r.equation)) +
+        row('الرأس', pt(r.vertex)) +
+        row('البؤرة', pt(r.focus)) +
+        row('الدليل', ltr(r.directrix)) +
+        row('الوتر البؤري (الاختراق المركزي)', ltr(f(r.latusRectum, 4))) +
+        row('المحور', esc(r.axis)) +
+        '</table>';
+    } catch (e) { fail('paraout', e); }
+  }
+
+  function runEllipse() {
+    try {
+      var r = C.ellipse(val('ea'), val('eb'));
+      document.getElementById('ellout').innerHTML = '<table>' +
+        row('المعادلة', ltr(r.equation)) +
+        row('c', ltr(f(r.c, 4))) +
+        row('الاختلاف المركزي', ltr(f(r.eccentricity, 4))) +
+        row('البؤرتان', pt(r.foci[0]) + ' و' + pt(r.foci[1])) +
+        row('الدليلان', ltr(r.directrices[0]) + ' و' + ltr(r.directrices[1])) +
+        row('الوتر البؤري', ltr(f(r.latusRectum, 4))) +
+        row('المحور الأكبر', ltr(f(r.majorAxis, 4))) +
+        row('المحور الأصغر', ltr(f(r.minorAxis, 4))) +
+        '</table>';
+    } catch (e) { fail('ellout', e); }
+  }
+
+  function runHyperbola() {
+    try {
+      var r = C.hyperbola(val('ha'), val('hb'));
+      document.getElementById('hypout').innerHTML = '<table>' +
+        row('المعادلة', ltr(r.equation)) +
+        row('c', ltr(f(r.c, 4))) +
+        row('الاختلاف المركزي', ltr(f(r.eccentricity, 4))) +
+        row('البؤرتان', pt(r.foci[0]) + ' و' + pt(r.foci[1])) +
+        row('الدليلان', ltr(r.directrices[0]) + ' و' + ltr(r.directrices[1])) +
+        row('الخطان المتقاربان', ltr(f(r.b / r.a, 4) + ' x') + ' و' + ltr(-f(r.b / r.a, 4) + ' x')) +
+        row('الوتر البؤري', ltr(f(r.latusRectum, 4))) +
+        '</table>';
+    } catch (e) { fail('hypout', e); }
+  }
+
+  function runIdentify() {
+    try {
+      var r = C.identify({ a: val('ka'), c: val('kc') });
+      document.getElementById('idout').innerHTML =
+        '<span class="verdict ok">' + esc(r.name) + '</span><table>' +
+        row('السبب', esc(r.reason)) +
+        row('النوع', ltr(r.kind)) +
+        '</table>';
+    } catch (e) { fail('idout', e); }
+  }
+
+  document.getElementById('btnParabola').addEventListener('click', runParabola);
+  document.getElementById('btnEllipse').addEventListener('click', runEllipse);
+  document.getElementById('btnHyperbola').addEventListener('click', runHyperbola);
+  document.getElementById('btnIdentify').addEventListener('click', runIdentify);
+  document.getElementById('pa').addEventListener('keydown', function (e) { if (e.key === 'Enter') runParabola(); });
+  document.getElementById('eb').addEventListener('keydown', function (e) { if (e.key === 'Enter') runEllipse(); });
+  document.getElementById('hb').addEventListener('keydown', function (e) { if (e.key === 'Enter') runHyperbola(); });
+  document.getElementById('kc').addEventListener('keydown', function (e) { if (e.key === 'Enter') runIdentify(); });
+
+  runParabola();
+  runEllipse();
+  runHyperbola();
+  runIdentify();
+}());
+</script>
+</body>
+</html>

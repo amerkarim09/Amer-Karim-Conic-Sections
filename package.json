@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-conic-sections",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Conic sections by Amer Karim: the parabola, the ellipse and the hyperbola in standard position with their focus, directrix, eccentricity and latus rectum, and which conic an equation describes",
+  "type": "commonjs",
+  "scripts": { "test": "node --test" },
+  "license": "MIT",
+  "author": "Amer Karim"
+}
